@@ -1,6 +1,6 @@
 {
   "name": "guardrail",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "危険コマンドのブロックとシークレット書き込みの確認をフックで自動化する。PreToolUse(Bash)で rm -rf / や force push 等を遮断し、PreToolUse(Write/Edit)で APIキー/秘密鍵の直書きを検出して確認を促す",
   "author": {
     "name": "fussy113"
