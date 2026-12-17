@@ -63,7 +63,23 @@ if printf '%s' "$norm" | grep -Eq 'git +reset .*--hard'; then
   block "git reset --hard(未コミット変更の喪失)" "git stash で退避してから操作する"
 fi
 
-# 6) SQL の DROP TABLE / DROP DATABASE
+# 6) 未コミット変更・退避内容を戻せない形で捨てる git 操作
+#    (git clean -n の dry-run、git restore --staged のステージ解除のみは対象外)
+if printf '%s' "$norm" | grep -Eq 'git +clean .*-[a-z]*f'; then
+  block "git clean -f(未追跡ファイルの削除)" "git clean -n で対象を確認し、ユーザーに削除を依頼する"
+fi
+if printf '%s' "$norm" | grep -Eq 'git +checkout +(-- +)?\.( |$)|git +checkout +-- '; then
+  block "git checkout -- / git checkout .(未コミット変更の破棄)" "git stash で退避してから操作する"
+fi
+if printf '%s' "$norm" | grep -Eq 'git +restore ' \
+   && ! printf '%s' "$norm" | grep -Eq 'git +restore +(--staged|-S)( |$)' ; then
+  block "git restore(作業ツリーの変更の破棄)" "git stash で退避する。ステージ解除だけなら git restore --staged"
+fi
+if printf '%s' "$norm" | grep -Eq 'git +stash +(drop|clear)( |$)'; then
+  block "git stash drop / clear(退避内容の削除)" "不要か確認し、ユーザーに削除を依頼する"
+fi
+
+# 7) SQL の DROP TABLE / DROP DATABASE
 if printf '%s' "$norm" | grep -Eqi 'drop +(table|database) +'; then
   block "SQL の DROP TABLE/DATABASE" "対象を確認し、バックアップを取ってから実行する"
 fi

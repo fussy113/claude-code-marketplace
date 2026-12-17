@@ -24,7 +24,8 @@ LLM 呼び出しは一切なく、トークンコストはゼロです。
 | 3 | `git push --force` / `-f` | `git push --force-with-lease`(こちらは許容) |
 | 4 | `git --no-verify` | フックを通す |
 | 5 | `git reset --hard` | `git stash` で退避してから |
-| 6 | SQL の `DROP TABLE` / `DROP DATABASE` | 対象確認・バックアップ後に実行 |
+| 6 | `git clean -f` / `git checkout -- <path>` / `git checkout .` / `git restore <path>` / `git stash drop` / `git stash clear`(未コミット変更・退避内容の喪失) | `git stash` で退避してから。`git clean -n`(dry-run)と `git restore --staged` は対象外 |
+| 7 | SQL の `DROP TABLE` / `DROP DATABASE` | 対象確認・バックアップ後に実行 |
 
 ## 検出するシークレット(secret-guard)
 
